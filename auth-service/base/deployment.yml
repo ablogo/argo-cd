@@ -11,7 +11,7 @@ spec:
     spec:
       containers:
         - name: auth-image
-          image: ghcr.io/ablogo/authfastapi:0.1.0
+          image: ghcr.io/ablogo/authfastapi:1.0.1
           imagePullPolicy: Always
           resources:
             requests:
