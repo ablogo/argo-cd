@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-deployment
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: auth-app
+    spec:
+      containers:
+        - name: auth-image
+          image: ghcr.io/ablogo/authfastapi:0.1.0
+          imagePullPolicy: Always
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 7010
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 7010
+            periodSeconds: 60
+            timeoutSeconds: 4
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: auth-secrets
