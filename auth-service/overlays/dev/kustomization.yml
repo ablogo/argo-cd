@@ -7,7 +7,7 @@ namespace: default
 nameSuffix: -dev
 images:
   - name: ghcr.io/ablogo/authfastapi
-    newTag: latest
+    newTag: 1.0.2
 configMapGenerator:
   - name: app-config
     envs:
